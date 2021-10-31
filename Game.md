@@ -9,7 +9,7 @@ The Game class holds all information on a game: The process, stats and more.
 
 * `name: str` - The custom name for this game. Used only for user reference.
 * `status: GameStatus` - The current status of this game. For more information, see [GameStatus](https://github.com/mboop127/AlphaScripter/wiki/GameStatus).
-* `stats: GameStats` - Not to be confused with `Game.status` (that's why the alias `Game.statistics` exists), this holds the stats for every player. Updated every real-time second.
+* `stats: GameStats` - Not to be confused with `Game.status` (that's why the alias `Game.statistics` exists), this holds the stats for every player. Updated every real-time second by the `Launcher`.
 
 # Functions
 
