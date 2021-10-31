@@ -1,12 +1,12 @@
 The `Launcher` class is the main entrypoint for `game_launcher.py`. 
 
-### Properties
+# Properties
 
 * `names: list[str]` - A list of strings that contains all the names of the AIs that are / can be in the games. Shortcut for `Launcher.settings.names`.
 * `number_of_games: int` - The number of games that are instantiated. Useful when having set the `round_robin` parameter to `True` during instantiation.
 * `running_games: list[Game]` - A list of [Game](https://github.com/mboop127/AlphaScripter/wiki/Game) instances that are currently running (updated every real-time second). 
 
-### Fields
+# Fields
 
 * `executable_path: str` - The path to the executable as passed during instantiation.
 * `directory: str` - The path to the directory the executable is in.
@@ -17,8 +17,7 @@ The `Launcher` class is the main entrypoint for `game_launcher.py`.
 * `settings: GameSettings` - An instance of the [GameSettings](https://github.com/mboop127/AlphaScripter/wiki/GameSettings) class used to determine the settings for every game.
 * `debug: bool` - Whether to print debug statements. Passes through to all games.
 
-
-***
+# Functions
 
 `Launcher(settings, executable_path, debug)` - Instantiate an instance of this class.
 
@@ -35,7 +34,7 @@ The `Launcher` class is the main entrypoint for `game_launcher.py`.
 
 An instance of the `Launcher` class.
 
-***
+-------------------------
 
 `Launcher.launch_games(instances, round_robin)` - Launch a game or multiple games using the settings specified when instantiating this class.
 
