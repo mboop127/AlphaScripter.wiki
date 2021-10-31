@@ -1,0 +1,1 @@
+The GameStatus enum.
