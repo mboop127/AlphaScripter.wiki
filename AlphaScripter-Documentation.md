@@ -1,4 +1,5 @@
-**Welcome to the AlphaScripter documentation!**
+## Welcome to the AlphaScripter documentation!
+
 This is mainly a navigation page. You can also use the sidebar to navigate through the documentation.
 
 ## What is this project about?
