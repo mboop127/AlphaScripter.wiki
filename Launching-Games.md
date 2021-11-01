@@ -5,11 +5,51 @@ The file `game_launcher.py` contains all classes and functions you will need to 
 
 Use the links below to navigate to the documentation of a certain class.
 
-## Classes
+## Classes Overview
 
-* Launcher - The main entrypoint of this library
-* Game - A class containing all information on the actual process and the running game itself
-* GameStats - Contains all statistics on the game
-* PlayerStats - Contains statistics on a single player
-* GameSettings - Used to pass around map, civs and other settings
-* GameStatus - A simple enum used when reading out the current status of a game
+If you want individual information on a certain class, click below.
+
+* [Launcher](https://github.com/mboop127/AlphaScripter/wiki/Launcher) - The main entrypoint of this library
+* [Game](https://github.com/mboop127/AlphaScripter/wiki/Game) - A class containing all information on the actual process and the running game itself
+* [GameStats](https://github.com/mboop127/AlphaScripter/wiki/GameStats) - Contains all statistics on the game
+* [PlayerStats](https://github.com/mboop127/AlphaScripter/wiki/PlayerStats) - Contains statistics on a single player
+* [GameSettings](https://github.com/mboop127/AlphaScripter/wiki/GameSettings) - Used to pass around map, civs and other settings
+* [GameStatus](https://github.com/mboop127/AlphaScripter/wiki/GameStatus) - A simple enum used when reading out the current status of a game
+
+## Barebones Example
+
+If you just want to run a 1v1 between two AIs with standard settings, you can use the following in a script and run it:
+```
+# Setup the AI names and civs
+ai_names = ['your_ai_name_here', 'your_other_ai_name_here']
+ai_civs = ['huns', 'celts']
+
+# Create the game settings
+game_settings = GameSettings(ai_names, ai_civs, map_size='tiny')  # The map_size is needed because the default map size is 'medium'
+
+# Create the launcher and launch the games
+launcher = Launcher(game_settings)
+games = launcher.launch_games()
+
+# Extract the scores, while filtering out the games that have crashed.
+scores = [game.scores for game in game if game.status != GameStatus.EXCEPTED]
+```
+
+## Simple Example
+
+Let's say we want 4 matches to run simultaneously with 3 AIs in every match, playing random civs on a random map. 
+```
+# Setup the AI names and civs
+ai_names = ['your_ai_name_here', 'your_other_ai_name_here', 'third_ai_name']
+ai_civs = ['random'] * 3
+
+# Create the game settings
+game_settings = GameSettings(ai_names, ai_civs, map_id='random_map')
+
+# Create the launcher and launch the games
+launcher = Launcher(game_settings)
+games = launcher.launch_games(instances=4)
+
+# Extract the scores, while filtering out the games that have crashed.
+scores = [game.scores for game in game if game.status != GameStatus.EXCEPTED]
+```
