@@ -1,4 +1,4 @@
-The Game class holds all information on a game: The process, stats and more.
+The Game class holds all information on a game: The process, stats and more. You don't have to create your own instances.
 
 # Properties
 
